@@ -21,12 +21,30 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.9" }
-      - run: gradle -p android assembleRelease --stacktrace
+      - run: |
+          set -o pipefail
+          gradle -p android assembleRelease --stacktrace 2>&1 | tee gradle.log || { echo "::error title=gradle::$(grep -E 'error:|What went wrong' -A4 gradle.log | head -c 3000 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; exit 1; }
       - run: mkdir apk && cp android/app/build/outputs/apk/release/*.apk apk/JovenesUnidos.apk
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: apk }
+  nube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25 }
+      - name: La app contra una copia de Firebase
+        run: |
+          python3 armar.py
+          npm install --no-save --no-package-lock playwright-core firebase-tools
+          set -o pipefail
+          for n in 1 2 3 4; do npx firebase setup:emulators:firestore && break; sleep 10; done
+          npx firebase emulators:exec --only auth,firestore --project demo-jovenes "node pruebas/nube.mjs" 2>&1 | tee nube.log || {
+            echo "::error title=nube::$(tail -c 3000 nube.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; exit 1; }
+          echo "::notice title=nube::$(tail -c 3000 nube.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
   probar:
-    needs: compilar
+    needs: [compilar, nube]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
