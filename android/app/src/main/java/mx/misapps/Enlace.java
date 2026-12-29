@@ -96,7 +96,7 @@ public class Enlace extends Service {
         escucha(casa.collection("chat").orderBy("s", Query.Direction.DESCENDING).limit(10), "s", "ultChat", d -> {
             if (Boolean.TRUE.equals(d.getBoolean("b")) || sil.equals(d.getString("d"))) return;
             String f = String.valueOf(d.getString("f")), t = d.getString("t");
-            avisa("chat", "chat", d.getString("n"), f.equals("foto") ? "Mandó una foto" : f.equals("audio") ? "Mandó un audio" : t);
+            avisa("chat", "chat", d.getString("n"), f.equals("foto") ? "Mandó una foto" : f.equals("audio") ? "Mandó un audio" : f.equals("doc") ? "Mandó un archivo: " + d.getString("nm") : t);
         });
         if (jefe) {
             // Nunca se muestra lo que escribieron: alguien más puede ver la pantalla

@@ -169,6 +169,11 @@ public class MainActivity extends Activity {
             byte[] d = Base64.decode(base64, Base64.DEFAULT);
             runOnUiThread(() -> guardarArchivo(nombre, "image/png", d));
         }
+        /** Guarda un archivo del chat (en base64) donde la persona escoja. */
+        @JavascriptInterface public void archivo(String nombre, String tipo, String base64) {
+            byte[] d = Base64.decode(base64, Base64.DEFAULT);
+            runOnUiThread(() -> guardarArchivo(nombre, tipo, d));
+        }
         /** Abre la pantalla de imprimir de Android con el dibujo; ahí también se puede guardar como PDF. */
         @JavascriptInterface public void imprimir(String titulo, String base64) {
             runOnUiThread(() -> {
