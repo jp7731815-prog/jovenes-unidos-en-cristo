@@ -1,0 +1,23 @@
+plugins { id "com.android.application" }
+// Cada versión sale con un número mayor, para que se instale encima de la anterior
+def numero = 100 + (System.getenv("GITHUB_RUN_NUMBER") ?: "0").toInteger()
+android {
+    namespace "mx.misapps"
+    compileSdk 35
+    defaultConfig {
+        // No cambies applicationId: de él dependen los datos guardados en los celulares
+        applicationId "mx.jovenesunidos.app"
+        minSdk 26; targetSdk 35; versionCode numero; versionName "1.0.$numero"
+        buildConfigField "String", "ACTUAL", '"https://github.com/jp7731815-prog/jovenes-unidos-en-cristo/releases/latest/download/index.html"'
+    }
+    buildFeatures { buildConfig true }
+    // pantalla/ lo arma armar.py con lo que hay en fuente/ y contenido/
+    sourceSets { main { assets.srcDirs = ["../../pantalla"] } }
+    signingConfigs {
+        // Llave pública, solo para instalar directo. Para Google Play hay que crear otra y guardarla en privado.
+        directa { storeFile file("instalacion-directa.jks"); storePassword "misapps1"; keyAlias "misapps"; keyPassword "misapps1" }
+    }
+    buildTypes { release { signingConfig signingConfigs.directa } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+}
