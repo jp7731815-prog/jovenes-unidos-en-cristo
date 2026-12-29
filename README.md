@@ -8,6 +8,7 @@
 | `fuente/` | El código, en orden: base, temas, Biblia, pantallas, juegos, líder, grupo y acciones; `1b-nube.js` es la conexión con Firebase |
 | `android/` | La parte de Android: voz, recordatorios y actualizaciones |
 | `firestore.rules` | Quién puede ver y escribir en Firebase |
+| `web/` | La versión para iPhone: https://jp7731815-prog.github.io/jovenes-unidos-en-cristo/ |
 | `muestra/` | Vista previa con datos de ejemplo. No va en la app |
 | `pruebas/` | Lo que se revisa solo antes de publicar |
 

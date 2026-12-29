@@ -73,3 +73,10 @@ jobs:
           gh release view app >/dev/null 2>&1 || gh release create app --target "$GITHUB_SHA" --title "Jóvenes Unidos en Cristo" --notes "Descarga JovenesUnidos.apk e instálalo. La app busca sola las pantallas nuevas."
           gh release upload app apk/JovenesUnidos.apk --clobber
           gh release upload app pantalla/index.html --clobber
+      - name: Versión para iPhone (rama gh-pages)
+        run: |
+          python3 web/armar.py
+          cd web/salida
+          git init -qb gh-pages && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Versión para iPhone al día"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}" gh-pages

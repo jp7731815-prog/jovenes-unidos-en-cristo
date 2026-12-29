@@ -2,6 +2,10 @@
 const $ = i => document.getElementById(i);
 const T = window.Telefono;                       // funciones de Android (null si se abre en un navegador)
 const LINK = 'https://github.com/jp7731815-prog/jovenes-unidos-en-cristo/releases/latest/download/JovenesUnidos.apk';
+// La misma app abierta como página, para quien tiene iPhone
+const WEB = 'https://jp7731815-prog.github.io/jovenes-unidos-en-cristo/';
+const IPHONE = !T && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1));
+const EN_INICIO = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
 const LLAVE = window.NUBE_PRUEBA?.llave || 'jovenes1';                        // no la cambies: de ella dependen los datos guardados
 const INICIAL = { n: '', lider: 0, verj: 0, sil: null, ok: 0, pide: 0, cd: 0, cm: 0, mail: '', P: [], u: '', pers: [], chat: [], chM: '', vis: 0, visM: 0, visC: 0, ia: '', lec: {}, ex: {}, tar: {}, dias: [], mar: {}, lib: 42, cap: 0, tam: 18, hora: 7, gru: [], asi: {}, mrc: [0, 0], prep: { t: 0, m: 60, n: 10 } };
 let S = { ...INICIAL };

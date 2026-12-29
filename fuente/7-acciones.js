@@ -84,7 +84,7 @@ const A = {
   quitaJoven() { pide('Quitar a alguien', [['q', '¿A quién?', 'sel', '', [['', 'Escoge'], ...S.gru.map(x => [x.id, x.n])]]], () => { const i = val('q'); if (!i) return 'Escoge a alguien.'; S.gru = S.gru.filter(x => x.id !== i); for (const k in S.asi) S.asi[k] = S.asi[k].filter(x => x !== i); save(); pinta(true); }, 'Quitar'); },
   // Ajustes
   nombre() { pide('Tu nombre', [['n', '¿Cómo te llamas?', 'text', S.n]], () => { if (val('n').length < 2) return 'Escribe tu nombre.'; S.n = val('n').slice(0, 40); save(); pinta(); registra().catch(() => {}); }); },
-  invitar() { comparte(`Jóvenes Unidos en Cristo\n\nBaja la app: temas, Biblia, retos y juegos. Es gratis.\n\nAndroid: descárgala, ábrela, escribe tu nombre y espera a que el líder te acepte. Si el celular pregunta, permite instalar.\n${LINK}`); }
+  invitar() { comparte(`Jóvenes Unidos en Cristo\n\nBaja la app: temas, Biblia, retos y juegos. Es gratis.\n\nAndroid: descárgala, ábrela, escribe tu nombre y espera a que el líder te acepte. Si el celular pregunta, permite instalar.\n${LINK}\n\niPhone: abre este enlace en Safari, toca Compartir y luego Agregar a pantalla de inicio. Entra desde el ícono nuevo.\n${WEB}`); }
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (b) return A[b.dataset.a](b.dataset.i);
