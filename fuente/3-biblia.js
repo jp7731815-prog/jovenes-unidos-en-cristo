@@ -11,7 +11,7 @@ const vBiblia = () => {
   if (!BI) return '<p>No se pudo abrir la Biblia. Cierra la app y ábrela otra vez.</p>';
   const L = BI[S.lib], v = L.c[S.cap], id = i => `${S.lib}:${S.cap}:${i}`;
   return `<div class="cap"><button class="b w fl" data-a="cap" data-i="-1" aria-label="Capítulo anterior">‹</button><button class="b" data-a="ir" data-i="libros">${esc(nomCap(S.lib, S.cap))}</button><button class="b w fl" data-a="cap" data-i="1" aria-label="Capítulo siguiente">›</button></div>
-  <div class="fi" style="margin-top:2px"><button class="b w pq" data-a="ir" data-i="buscar">Buscar</button><button class="b w pq" data-a="ir" data-i="marcados">Marcados</button><button class="b w pq" data-a="oirCap">Escuchar</button><button class="b w pq" data-a="letra" data-i="-2" aria-label="Letra más chica">A-</button><button class="b w pq" data-a="letra" data-i="2" aria-label="Letra más grande">A+</button></div>
+  <div class="fi" style="margin-top:2px"><button class="b w pq" data-a="ir" data-i="buscar">Buscar</button><button class="b w pq" data-a="ir" data-i="marcados">Marcados</button><button class="b w pq" data-a="ir" data-i="dicc">Diccionario</button><button class="b w pq" data-a="oirCap">Escuchar</button><button class="b w pq" data-a="letra" data-i="-2" aria-label="Letra más chica">A-</button><button class="b w pq" data-a="letra" data-i="2" aria-label="Letra más grande">A+</button></div>
   ${L.t?.[S.cap + 1] ? `<p class="s" style="margin-top:14px">${esc(L.t[S.cap + 1])}</p>` : ''}
   <div class="bi" id="bi">${v.map((x, i) => `<span data-v="${i}" class="${S.mar[id(i)] ? 'm' : ''}${elegidos.includes(i) ? ' sel' : ''}"><sup>${i + 1}</sup>${esc(x)} </span>`).join('')}</div>
   <div class="fi"><button class="b w" data-a="cap" data-i="-1">Anterior</button><button class="b" data-a="cap" data-i="1">Siguiente</button></div>
@@ -47,6 +47,7 @@ const vExplica = k => {
   ${x ? `<h3>Qué quiere decir</h3>${x.q !== e.r ? `<p class="s">${esc(x.q)}</p>` : ''}<p>${esc(x.s)}</p><h3>Para tu vida</h3><p>${esc(x.e)}</p>` : `<p class="s">Este versículo todavía no tiene su propia explicación. Aquí está la de su pasaje.</p>`}
   <h3>De qué trata ${esc(pas)}</h3><p>${esc(g.s)}</p><p><strong>Enseñanza:</strong> ${esc(g.e)}</p>
   <h3>Sobre ${esc(n)}</h3><p>${esc(e.libro)}</p></div>
+  ${palabrasV(e.t).length ? `<section class="sec"><h2>Palabras de este versículo</h2><div class="li">${palabrasV(e.t).map(i => `<button data-a="ir" data-i="palabra/${i}"><span><b>${esc(DICC[i].n)}</b>${esc(DICC[i].x)}</span></button>`).join('')}</div></section>` : ''}${lid() ? `<div class="fi"><button class="b oro" data-a="preparaPas" data-i="v:${k}">Dar este versículo</button><button class="b w" data-a="iaVerso" data-i="${esc(e.r)}">Preguntar a la IA</button></div>` : ''}
   <div class="fi"><button class="b" data-a="oirExp" data-i="${k}">Escuchar</button><button class="b w" data-a="comExp" data-i="${k}">Compartir</button></div>
   <div class="fi">${v ? `<button class="b w" data-a="cambia" data-i="explica/${l}:${c}:${v - 1}">Versículo anterior</button>` : ''}${BI[l].c[c][v + 1] ? `<button class="b w" data-a="cambia" data-i="explica/${l}:${c}:${v + 1}">Versículo siguiente</button>` : ''}</div>`;
 };

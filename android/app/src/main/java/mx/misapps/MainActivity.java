@@ -11,6 +11,7 @@ import android.print.PrintManager;
 import android.speech.tts.TextToSpeech;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -37,6 +38,9 @@ public class MainActivity extends Activity {
     // Dirección fija y local: de ella dependen los datos guardados, no la cambies.
     private static final String CASA = "https://appassets.androidplatform.net/";
     private static final int GUARDAR = 1, ABRIR = 2;
+    /** Si la app está en pantalla no hace falta avisar. */
+    static volatile boolean enPantalla;
+    private PermissionRequest microfono;
     private WebView web;
     private TextToSpeech voz;
     private boolean vozLista;
@@ -76,6 +80,13 @@ public class MainActivity extends Activity {
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
+            @Override public void onPermissionRequest(PermissionRequest r) {
+                runOnUiThread(() -> {
+                    if (!r.getOrigin().toString().startsWith("https://appassets.androidplatform.net") || !Arrays.asList(r.getResources()).contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) { r.deny(); return; }
+                    if (checkSelfPermission("android.permission.RECORD_AUDIO") == 0) r.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                    else { microfono = r; requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 4); }
+                });
+            }
             @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> c, FileChooserParams p) {
                 if (archivo != null) archivo.onReceiveValue(null);
                 archivo = c;
@@ -128,6 +139,19 @@ public class MainActivity extends Activity {
     private class Puente {
         @JavascriptInterface public void compartir(String t) {
             runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), null)));
+        }
+        /** Conecta con la nube para que los avisos lleguen al momento; con {} se desconecta. */
+        @JavascriptInterface public void enlace(String json) {
+            runOnUiThread(() -> {
+                try { startForegroundService(new Intent(MainActivity.this, Enlace.class).putExtra("conf", json)); }
+                catch (Exception e) { /* Android no lo permitió ahora: se intenta al abrir otra vez */ }
+            });
+        }
+        @JavascriptInterface public void bateria() {
+            runOnUiThread(() -> {
+                try { startActivity(new Intent("android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", Uri.parse("package:" + getPackageName()))); }
+                catch (Exception e) { aviso("Búscalo en Ajustes, Batería, Jóvenes Unidos: sin restricciones."); }
+            });
         }
         @JavascriptInterface public void hablar(String t) { runOnUiThread(() -> decir(t)); }
         @JavascriptInterface public void recordatorios(String json) {
@@ -197,7 +221,15 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return true}return !!(window.atras&&window.atras())})()", v -> { if (!"true".equals(v)) finish(); });
     }
 
-    @Override protected void onStop() { if (voz != null) voz.stop(); super.onStop(); }
+    @Override public void onRequestPermissionsResult(int q, String[] p, int[] r) {
+        if (q != 4 || microfono == null) return;
+        if (r.length > 0 && r[0] == 0) microfono.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE}); else microfono.deny();
+        microfono = null;
+    }
+
+    @Override protected void onStart() { super.onStart(); enPantalla = true; }
+
+    @Override protected void onStop() { enPantalla = false; if (voz != null) voz.stop(); super.onStop(); }
 
     @Override protected void onDestroy() { if (voz != null) voz.shutdown(); web.destroy(); super.onDestroy(); }
 }

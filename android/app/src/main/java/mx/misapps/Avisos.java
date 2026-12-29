@@ -39,6 +39,7 @@ public class Avisos extends BroadcastReceiver {
         if (titulo == null) { // se reinició el celular o se actualizó la app
             SharedPreferences p = c.getSharedPreferences("avisos", Context.MODE_PRIVATE);
             programar(c, p.getString("lista", "[]"));
+            Enlace.volver(c);
             return;
         }
         mostrar(c, titulo, i.getStringExtra("texto"));

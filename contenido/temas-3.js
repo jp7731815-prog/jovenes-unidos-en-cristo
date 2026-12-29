@@ -6,7 +6,7 @@ V Proverbios 20:1
 I En muchas fiestas la cerveza llega antes que la comida. Se ve normal, hasta que conoces a la familia que lo sufre en su casa. Vale la pena hablarlo sin juzgar y sin mentir.
 P Promete mucho y cobra caro|Proverbios describe al que se queda en el vino: pleitos, heridas sin saber de dónde y ganas de más.|Proverbios 23:31-32
 P Decide antes de la fiesta|Lleva tu refresco, ve con alguien que piense igual y ten cómo regresar. Nunca te subas con quien ya tomó.|Efesios 5:18
-P Si ya es un problema, hay salida|Tuyo o de alguien de tu casa. Cuéntalo y pide ayuda. En México, la Línea de la Vida atiende gratis en el 800 911 2000.|Juan 8:36
+P Si ya es un problema, hay salida|Tuyo o de alguien de tu casa. Cuéntaselo a tu líder, a tu pastor o a tus papás. Hay quien puede ayudarles a salir.|Juan 8:36
 ? ¿Por qué se siente tanta presión por tomar?
 ? ¿Cómo ayudar a un amigo que ya no puede parar?
 E ¿Cómo llama Proverbios 20 al vino?|Escarnecedor|Amigo|Sabio
@@ -20,7 +20,7 @@ V 1 Corintios 6:12
 I Empieza con "pruébalo, es de sabores". Nadie que hoy está atrapado pensó que le iba a pasar a él. Dios no te lo prohíbe para amargarte, sino porque te quiere libre.
 P Que nada te domine|Pablo no pregunta solo si está permitido. Pregunta quién manda.|1 Corintios 6:12
 P Tu cuerpo tiene dueño y valor|Fue comprado por precio. No es laboratorio de nadie.|1 Corintios 6:20
-P Pedir ayuda no es delatar|Si un amigo está en esto, avisar a un adulto puede salvarle la vida. La Línea de la Vida es 800 911 2000. Si alguien no despierta o no respira bien, marca 911.|Gálatas 6:2
+P Pedir ayuda no es delatar|Si un amigo está en esto, avisar a un adulto puede salvarle la vida. Si alguien no despierta o no respira bien, marca 911.|Gálatas 6:2
 ? ¿Por qué crees que alguien empieza?
 ? ¿Cómo acercarse a quien ya consume, sin sermón?
 E ¿Qué decía Pablo sobre lo que es lícito?|Que no se dejaría dominar de nada|Que todo conviene|Que da igual
@@ -183,7 +183,7 @@ E ¿De quién está cerca Dios?|De los quebrantados de corazón|Solo de los fuer
 E Si un amigo te dice que ya no quiere vivir, ¿qué haces?|No lo dejo solo y aviso a un adulto|Guardo el secreto|Pienso que exagera
 E ¿Pedir ayuda es de débiles?|No, es de valientes|Sí|Solo para niños
 D Mi lista de cinco|Cada quien escribe cinco nombres con teléfono de personas a las que puede llamar. Guárdenla en el celular. El líder se queda al final por si alguien quiere hablar.
-T Guarda en tu celular el 800 911 2000 y pregúntale a un amigo cómo está de verdad.
+T Guarda en tu celular el teléfono de tu líder y el de tu pastor, y pregúntale a un amigo cómo está de verdad.
 W CERCA:Así está Dios del quebrantado;AYUDA:Se pide hoy, no mañana;VALIENTE:El que se anima a hablar;LLAMAR:Hazlo si un amigo está en peligro;VIDA:La tuya vale mucho
 = Cuando muere alguien que amo|Llorar con esperanza
 V 1 Tesalonicenses 4:13

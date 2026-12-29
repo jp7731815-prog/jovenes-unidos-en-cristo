@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8"><title>Vista previa: Jóvenes Unidos en Cristo</title>
+<meta name="claude:search" content="Vista previa de una app para un grupo de jóvenes cristianos. Arriba se escoge cómo verla: como joven, como líder o como alguien que entra por primera vez. Trae temas, Biblia, chat, tareas, exámenes, calendario, buzón, juegos entre todos y ayudante con IA. Los datos son de ejemplo. Azul, coral y amarillo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{color-scheme:light dark}*{box-sizing:border-box}html,body{height:100%}body{margin:0;display:flex;flex-direction:column;font:16px/1.3 system-ui,sans-serif;background:#ffc94d;color:#1a1b3a}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 10px 4px}button{min-height:46px;border:2px solid #1a1b3a;border-radius:12px;background:none;color:inherit;font:700 15px/1.15 system-ui,sans-serif;cursor:pointer;padding:4px}[aria-pressed=true]{background:#1a1b3a;color:#fff}button:focus-visible{outline:3px solid #a5290f}
+p{margin:0;padding:0 12px 7px;font-size:13px;text-align:center}main{flex:1;position:relative;min-height:0;background:#fff}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}iframe.v{visibility:visible}</style></head><body>
+<nav aria-label="Ver como"><button data-v="joven" aria-pressed="true">Soy joven</button><button data-v="lider" aria-pressed="false">Soy el líder</button><button data-v="nuevo" aria-pressed="false">Entro por primera vez</button></nav><p>Prueba con datos de ejemplo. Lo que haces en una vista llega a la otra en unos segundos.</p>
+<main id="q"></main>
+<script>
+window.VEZ = Date.now(); window.NUBE = { docs: {}, cuentas: {}, t: Date.now() };   // las tres vistas comparten estos datos
+const q = document.getElementById('q'), abre = v => { let f = document.querySelector(`iframe[name=${v}]`); if (!f) { f = document.createElement('iframe'); f.name = v; f.title = 'Vista de ' + v; f.allow = 'microphone; clipboard-write'; f.src = 'app.html'; q.append(f); } document.querySelectorAll('iframe').forEach(x => x.classList.toggle('v', x === f)); document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); };
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => abre(b.dataset.v)); abre('joven');
+</script></body></html>

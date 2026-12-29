@@ -2,10 +2,12 @@
 const $ = i => document.getElementById(i);
 const T = window.Telefono;                       // funciones de Android (null si se abre en un navegador)
 const LINK = 'https://github.com/jp7731815-prog/jovenes-unidos-en-cristo/releases/latest/download/JovenesUnidos.apk';
-const LLAVE = 'jovenes1';                        // no la cambies: de ella dependen los datos guardados
-const INICIAL = { n: '', lider: 0, lec: {}, ex: {}, tar: {}, dias: [], mar: {}, lib: 42, cap: 0, tam: 18, hora: 7, gru: [], asi: {}, mrc: [0, 0], can: [], canMes: '', prep: { t: 0, m: 60, n: 10 } };
+const LLAVE = window.NUBE_PRUEBA?.llave || 'jovenes1';                        // no la cambies: de ella dependen los datos guardados
+const INICIAL = { n: '', lider: 0, verj: 0, sil: null, ok: 0, pide: 0, cd: 0, cm: 0, mail: '', P: [], u: '', pers: [], chat: [], chM: '', vis: 0, visM: 0, visC: 0, ia: '', lec: {}, ex: {}, tar: {}, dias: [], mar: {}, lib: 42, cap: 0, tam: 18, hora: 7, gru: [], asi: {}, mrc: [0, 0], prep: { t: 0, m: 60, n: 10 } };
 let S = { ...INICIAL };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(LLAVE) || '{}') }; } catch (e) { /* empieza de cero */ }
+if (!S.n && window.NUBE_PRUEBA?.inicio) S = { ...S, ...window.NUBE_PRUEBA.inicio };
+const lid = () => S.lider && !S.verj;              // el líder puede ver la app como la ve un joven
 const save = () => { try { localStorage.setItem(LLAVE, JSON.stringify(S)); } catch (e) { toast('El celular no tiene espacio para guardar.'); } };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
